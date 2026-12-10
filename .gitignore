@@ -1,0 +1,11 @@
+# Editors / OS
+.DS_Store
+.vscode/
+.idea/
+*.swp
+
+# Local Claude Code notes
+CLAUDE.local.md
+
+# Secrets, just in case
+.env
