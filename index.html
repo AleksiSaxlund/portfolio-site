@@ -9,8 +9,9 @@
   <link rel="stylesheet" href="css/style.css">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <script src="js/header.js" defer></script>
+  <script src="js/nav.js" defer></script>
 </head>
-<body>
+<body id="top">
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="site-header">
@@ -18,7 +19,7 @@
       <a class="site-title" href="index.html" aria-label="Aleksi Saxlund, home">A</a>
       <nav class="site-nav" aria-label="Main">
         <ul>
-          <li><a href="index.html" aria-current="page">Home</a></li>
+          <li><a href="#top" aria-current="page">Home</a></li>
           <li><a href="index.html#about">About</a></li>
           <li><a href="index.html#education">Education</a></li>
           <li><a href="index.html#projects">Projects</a></li>
@@ -28,7 +29,7 @@
     </div>
   </header>
 
-  <main id="main" class="container">
+  <main id="main" class="container" tabindex="-1">
     <section class="intro" aria-labelledby="intro-heading">
       <h1 id="intro-heading">Aleksi Saxlund</h1>
     </section>

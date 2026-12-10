@@ -15,13 +15,16 @@ No blog for now.
 ## Structure
 - `index.html` – landing page, sections in order: intro, about, education,
   projects, contact (nav links point to `index.html#about`, `#education`,
-  `#projects`, `#contact`)
+  `#projects`, `#contact`; on the home page itself "Home" links to `#top`,
+  the `<body>` id, so it scrolls instead of reloading)
 - `projects/` – one HTML page per project; `example-project.html` is the template
 - `404.html` – served by GitHub Pages for missing paths; uses root paths
   (`/portfolio-site/...`) instead of relative ones, update them if the domain changes
 - `css/style.css` – all styles in a single file
-- `js/header.js` – shrinks the sticky top bar when scrolled (the only script;
-  loaded with `defer` on every page, the site works without it)
+- `js/header.js` – shrinks the sticky top bar when scrolled (loaded with
+  `defer` on every page)
+- `js/nav.js` – highlights the nav link of the section on screen (home page
+  only); the site works without either script
 - `assets/` – images, favicon and CV PDF
 - `assets/fonts/` – self-hosted Newsreader and IBM Plex Mono (Latin subset, OFL licenses included)
 

@@ -145,9 +145,11 @@ a {
     text-decoration-thickness var(--dur-fast) ease;
 }
 
-a:hover {
-  color: var(--color-accent);
-  text-decoration-thickness: 2px;
+@media (hover: hover) {
+  a:hover {
+    color: var(--color-accent);
+    text-decoration-thickness: 2px;
+  }
 }
 
 :focus-visible {
@@ -284,10 +286,12 @@ hr {
     font-size 200ms var(--ease-out);
 }
 
-.site-title:hover {
-  background: var(--color-text);
-  color: var(--color-bg);
-  transform: translateY(-1px);
+@media (hover: hover) {
+  .site-title:hover {
+    background: var(--color-text);
+    color: var(--color-bg);
+    transform: translateY(-1px);
+  }
 }
 
 .site-nav ul {
@@ -320,15 +324,27 @@ hr {
   display: none;
 }
 
-.site-nav a:hover,
 .site-nav a:focus-visible,
-.site-nav a[aria-current="page"] {
+.site-nav a[aria-current] {
   background-size: 100% 2px;
+}
+
+@media (hover: hover) {
+  .site-nav a:hover {
+    background-size: 100% 2px;
+  }
 }
 
 main.container {
   padding-top: clamp(2.5rem, 1.5rem + 5vw, 6rem);
   padding-bottom: clamp(3rem, 2rem + 5vw, 6rem);
+}
+
+/* <main> has tabindex="-1" so the skip link reliably moves focus to it;
+   it isn't in the tab order, so it doesn't need a focus outline */
+main:focus,
+main:focus-visible {
+  outline: none;
 }
 
 .site-footer .container {
@@ -423,9 +439,11 @@ main.container {
   text-decoration: none;
 }
 
-.entry-title a:hover {
-  text-decoration: underline;
-  text-decoration-thickness: 2px;
+@media (hover: hover) {
+  .entry-title a:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+  }
 }
 
 .entry p {
@@ -671,6 +689,8 @@ main.container {
 }
 
 /* --- Motion ------------------------------------------------------------- */
+/* Hover-only effects sit in @media (hover: hover): touch screens keep the
+   "hover" on the last tapped element, which would leave stray underlines. */
 /* Small, once-only movement. Everything here is switched off for visitors
    who ask for reduced motion (see the media query at the end). */
 
@@ -679,9 +699,14 @@ main.container {
   transition: transform var(--dur-fast) var(--ease-out);
 }
 
-.entry:has(.entry-title a:hover)::before,
 .entry:has(.entry-title a:focus-visible)::before {
   transform: translateX(3px);
+}
+
+@media (hover: hover) {
+  .entry:has(.entry-title a:hover)::before {
+    transform: translateX(3px);
+  }
 }
 
 .entry-title a::after {
@@ -697,10 +722,16 @@ main.container {
     transform var(--dur-fast) var(--ease-out);
 }
 
-.entry-title a:hover::after,
 .entry-title a:focus-visible::after {
   opacity: 1;
   transform: none;
+}
+
+@media (hover: hover) {
+  .entry-title a:hover::after {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 /* Back link nudges toward where it goes */
@@ -711,8 +742,10 @@ main.container {
     transform var(--dur-fast) var(--ease-out);
 }
 
-.back-link:hover {
-  transform: translateX(-3px);
+@media (hover: hover) {
+  .back-link:hover {
+    transform: translateX(-3px);
+  }
 }
 
 /* Gentle load-in: content fades up once, sections slightly staggered */
