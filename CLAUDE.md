@@ -20,6 +20,8 @@ No blog for now.
 - `404.html` – served by GitHub Pages for missing paths; uses root paths
   (`/portfolio-site/...`) instead of relative ones, update them if the domain changes
 - `css/style.css` – all styles in a single file
+- `js/header.js` – shrinks the sticky top bar when scrolled (the only script;
+  loaded with `defer` on every page, the site works without it)
 - `assets/` – images, favicon and CV PDF
 - `assets/fonts/` – self-hosted Newsreader and IBM Plex Mono (Latin subset, OFL licenses included)
 
