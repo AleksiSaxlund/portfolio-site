@@ -4,8 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Aleksi Saxlund – Portfolio</title>
-  <meta name="description" content="Portfolio of Aleksi Saxlund: AI and security projects, blog posts and contact links.">
+  <meta name="description" content="Portfolio of Aleksi Saxlund: AI and security projects, background and contact links.">
+  <link rel="preload" href="assets/fonts/newsreader-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -17,7 +19,7 @@
         <ul>
           <li><a href="index.html" aria-current="page">Home</a></li>
           <li><a href="index.html#projects">Projects</a></li>
-          <li><a href="blog/index.html">Blog</a></li>
+          <li><a href="index.html#about">About</a></li>
           <li><a href="index.html#contact">Contact</a></li>
         </ul>
       </nav>
@@ -25,42 +27,57 @@
   </header>
 
   <main id="main" class="container">
-    <section id="intro" aria-labelledby="intro-heading">
-      <h1 id="intro-heading">Hi, I'm Aleksi.</h1>
-      <!-- TODO: replace with your own intro -->
-      <p>Short intro goes here: who you are, what you work on in AI and security, and what you're looking for.</p>
+    <section class="intro" aria-labelledby="intro-heading">
+      <p class="label">AI &amp; Security</p>
+      <!-- TODO: replace with your own intro: one specific sentence beats a list of adjectives -->
+      <h1 id="intro-heading">I build things with machine learning and try to break them.</h1>
+      <p class="lead">Placeholder intro. Say who you are, what you're working on right now, and what kind of work or collaboration you're looking for.</p>
     </section>
 
-    <section id="projects" aria-labelledby="projects-heading">
-      <h2 id="projects-heading">Featured projects</h2>
-      <ul class="card-list two-col">
-        <li class="card">
-          <h3><a href="projects/example-project.html">Example project</a></h3>
+    <section class="section" id="projects" aria-labelledby="projects-heading">
+      <h2 class="section-label label" id="projects-heading">Selected projects</h2>
+      <ol class="entry-list">
+        <li class="entry">
+          <h3 class="entry-title"><a href="projects/example-project.html">Example project</a></h3>
           <p>One or two sentences on what the project does and why it's interesting.</p>
-          <ul class="tags" aria-label="Topics">
-            <li>AI</li>
-            <li>Python</li>
-          </ul>
+          <p class="meta">2026 · AI · Python</p>
         </li>
-      </ul>
+      </ol>
     </section>
 
-    <section id="blog" aria-labelledby="blog-heading">
-      <h2 id="blog-heading">Latest posts</h2>
-      <ul class="card-list">
-        <li class="card">
-          <h3><a href="blog/example-post.html">Example post</a></h3>
-          <p class="meta"><time datetime="2026-12-10">10 December 2026</time></p>
-          <p>A one-line summary of the post.</p>
-        </li>
-      </ul>
-      <p><a href="blog/index.html">All posts</a></p>
+    <section class="section" id="about" aria-labelledby="about-heading">
+      <h2 class="section-label label" id="about-heading">About</h2>
+      <!-- TODO: replace the placeholders below with your own details -->
+      <div class="about">
+        <div class="prose">
+          <p>A few sentences about you: your background, how you got into AI and security, and what you enjoy working on.</p>
+          <p>A second paragraph for what you're doing now, or what you'd like to do next.</p>
+        </div>
+        <dl class="facts">
+          <div>
+            <dt class="label">Focus</dt>
+            <dd>e.g. machine learning security, LLM red-teaming</dd>
+          </div>
+          <div>
+            <dt class="label">Background</dt>
+            <dd>e.g. studies, degree or previous roles</dd>
+          </div>
+          <div>
+            <dt class="label">Tools</dt>
+            <dd>e.g. Python, PyTorch, Burp Suite</dd>
+          </div>
+          <div>
+            <dt class="label">Based in</dt>
+            <dd>e.g. city, country</dd>
+          </div>
+        </dl>
+      </div>
     </section>
 
-    <section id="contact" aria-labelledby="contact-heading">
-      <h2 id="contact-heading">Contact</h2>
-      <ul>
-        <li><a href="https://github.com/AleksiSaxlund" rel="noopener noreferrer">GitHub</a></li>
+    <section class="section" id="contact" aria-labelledby="contact-heading">
+      <h2 class="section-label label" id="contact-heading">Contact</h2>
+      <ul class="link-list">
+        <li><a href="https://github.com/AleksiSaxlund" rel="noopener noreferrer">GitHub <span class="arrow" aria-hidden="true">↗</span></a></li>
         <!-- TODO: add other profile links (e.g. LinkedIn) -->
       </ul>
     </section>
@@ -68,7 +85,8 @@
 
   <footer class="site-footer">
     <div class="container">
-      <p>© 2026 Aleksi Saxlund</p>
+      <p class="meta">© 2026 Aleksi Saxlund</p>
+      <p class="meta">Set in Newsreader &amp; IBM Plex Mono</p>
     </div>
   </footer>
 </body>

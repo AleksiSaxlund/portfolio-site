@@ -5,7 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Example project – Aleksi Saxlund</title>
   <meta name="description" content="Example project: a short description of the project.">
+  <link rel="preload" href="../assets/fonts/newsreader-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../css/style.css">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -17,7 +19,7 @@
         <ul>
           <li><a href="../index.html">Home</a></li>
           <li><a href="../index.html#projects">Projects</a></li>
-          <li><a href="../blog/index.html">Blog</a></li>
+          <li><a href="../index.html#about">About</a></li>
           <li><a href="../index.html#contact">Contact</a></li>
         </ul>
       </nav>
@@ -26,28 +28,28 @@
 
   <main id="main" class="container">
     <article>
-      <header>
+      <header class="article-header">
+        <p class="label">Project</p>
         <h1>Example project</h1>
-        <p class="meta">2026 · Personal project</p>
-        <ul class="tags" aria-label="Topics">
-          <li>AI</li>
-          <li>Python</li>
-        </ul>
+        <p class="standfirst">One sentence that says what this is and why it matters.</p>
+        <p class="meta">2026 · Personal project · AI, Python</p>
       </header>
 
-      <h2>Overview</h2>
-      <p>What the project is and what problem it solves.</p>
+      <div class="prose">
+        <h2>Overview</h2>
+        <p>What the project is and what problem it solves.</p>
 
-      <h2>How it works</h2>
-      <p>The approach, the architecture and the interesting technical details.</p>
+        <h2>How it works</h2>
+        <p>The approach, the architecture and the interesting technical details.</p>
 
-      <h2>What I learned</h2>
-      <p>Takeaways, challenges and what you'd do differently.</p>
+        <h2>What I learned</h2>
+        <p>Takeaways, challenges and what you'd do differently.</p>
 
-      <h2>Links</h2>
-      <ul>
-        <li><a href="https://github.com/AleksiSaxlund" rel="noopener noreferrer">Source code on GitHub</a></li>
-      </ul>
+        <h2>Links</h2>
+        <ul>
+          <li><a href="https://github.com/AleksiSaxlund" rel="noopener noreferrer">Source code on GitHub</a></li>
+        </ul>
+      </div>
     </article>
 
     <a class="back-link" href="../index.html#projects">← All projects</a>
@@ -55,7 +57,8 @@
 
   <footer class="site-footer">
     <div class="container">
-      <p>© 2026 Aleksi Saxlund</p>
+      <p class="meta">© 2026 Aleksi Saxlund</p>
+      <p class="meta">Set in Newsreader &amp; IBM Plex Mono</p>
     </div>
   </footer>
 </body>
