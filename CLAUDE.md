@@ -1,7 +1,8 @@
 # Portfolio website
 
 Personal portfolio site: short intro, projects (AI + security),
-blog posts and contact info. Site content is in English.
+an about section and contact info. Site content is in English.
+No blog for now.
 
 ## Tech
 - Plain HTML, CSS and minimal vanilla JavaScript where needed
@@ -12,18 +13,24 @@ blog posts and contact info. Site content is in English.
 - Local preview: `python3 -m http.server 8000`, then open http://localhost:8000
 
 ## Structure
-- `index.html` – landing page: intro and featured projects
-- `projects/` – one HTML page per project
-- `blog/` – blog posts, one HTML file per post
+- `index.html` – landing page: intro, projects, about and contact sections
+  (nav links point to `index.html#projects`, `#about`, `#contact`)
+- `projects/` – one HTML page per project; `example-project.html` is the template
+- `404.html` – served by GitHub Pages for missing paths; uses root paths
+  (`/portfolio-site/...`) instead of relative ones, update them if the domain changes
 - `css/style.css` – all styles in a single file
-- `assets/` – images and CV PDF
+- `assets/` – images, favicon and CV PDF
+- `assets/fonts/` – self-hosted Newsreader and IBM Plex Mono (Latin subset, OFL licenses included)
 
 ## Conventions
 - Semantic HTML (`header`, `main`, `article`, `footer`) and working keyboard navigation
 - Always include `alt` text on images
 - Mobile first: check that pages work on narrow screens
-- Colors and fonts as CSS variables in the `:root` block
-- Create new project or blog pages by copying an existing page's structure to keep the layout consistent
+- Colors and fonts as CSS variables in the `:root` block; dark theme overrides
+  them in a `prefers-color-scheme: dark` block, so update both palettes together
+- Keep text colors at WCAG AA contrast (≥ 4.5:1) in both themes
+- Use relative links (the site is served from `/portfolio-site/`, not the domain root)
+- Create new project pages by copying an existing page's structure to keep the layout consistent
 - When adding a new page, also link it from the landing page and the navigation
 
 ## Security and privacy
@@ -35,4 +42,6 @@ blog posts and contact info. Site content is in English.
 
 ## Notes
 - Keep the site lightweight: no large images, compress images before adding them
+- Design is editorial: serif type, warm paper background, hairline rules, one
+  vermilion accent; no cards, shadows, gradients or icon decorations
 - Ask before changing the overall look or color scheme of the site
