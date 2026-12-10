@@ -442,6 +442,35 @@ main.container {
   color: var(--color-muted);
 }
 
+/* Sub-entries inside a timeline entry (exchange, summer school) */
+.timeline-sub {
+  margin: 1.25rem 0 0;
+  padding: 0 0 0 1.25rem;
+  list-style: none;
+  border-left: 1px solid var(--color-rule);
+}
+
+.timeline-sub li + li {
+  margin-top: 1.25rem;
+}
+
+.timeline .timeline-sub .meta {
+  margin: 0 0 0.2rem;
+}
+
+.timeline-sub .sub-kind {
+  color: var(--color-accent);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.timeline-sub h4 {
+  margin: 0;
+  font-size: var(--text-lg);
+  font-weight: 500;
+  line-height: 1.25;
+}
+
 .timeline div .meta {
   margin-top: 0.6rem;
 }
