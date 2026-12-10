@@ -67,6 +67,11 @@
   --measure: 38rem;          /* ~66 characters of body text */
   --gutter: clamp(1.25rem, 0.75rem + 2.5vw, 3rem);
   --space: 1rem;
+
+  /* Motion (disabled for prefers-reduced-motion, see the Motion section) */
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --dur-fast: 180ms;
+  --dur-rise: 450ms;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -124,6 +129,10 @@ a {
   text-decoration-color: var(--color-accent);
   text-decoration-thickness: 1px;
   text-underline-offset: 0.2em;
+  transition:
+    color var(--dur-fast) ease,
+    text-decoration-color var(--dur-fast) ease,
+    text-decoration-thickness var(--dur-fast) ease;
 }
 
 a:hover {
@@ -239,11 +248,15 @@ hr {
   font-weight: 500;
   line-height: 1;
   text-decoration: none;
+  transition:
+    background-color var(--dur-fast) ease,
+    transform var(--dur-fast) var(--ease-out);
 }
 
 .site-title:hover {
   background: var(--color-text);
   color: var(--color-bg);
+  transform: translateY(-1px);
 }
 
 .site-nav ul {
@@ -263,11 +276,19 @@ hr {
   text-transform: uppercase;
   letter-spacing: 0.08em;
   text-decoration: none;
+  background-image: linear-gradient(var(--color-accent), var(--color-accent));
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 0% 2px;
+  transition:
+    color var(--dur-fast) ease,
+    background-size var(--dur-fast) var(--ease-out);
 }
 
+.site-nav a:hover,
+.site-nav a:focus-visible,
 .site-nav a[aria-current="page"] {
-  text-decoration-line: underline;
-  text-decoration-thickness: 2px;
+  background-size: 100% 2px;
 }
 
 main.container {
@@ -612,6 +633,104 @@ main.container {
   margin-top: 3rem;
   font-family: var(--font-mono);
   font-size: var(--text-sm);
+}
+
+/* --- Motion ------------------------------------------------------------- */
+/* Small, once-only movement. Everything here is switched off for visitors
+   who ask for reduced motion (see the media query at the end). */
+
+/* Project entries: number nudges right, an arrow slides in after the title */
+.entry::before {
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+
+.entry:has(.entry-title a:hover)::before,
+.entry:has(.entry-title a:focus-visible)::before {
+  transform: translateX(3px);
+}
+
+.entry-title a::after {
+  content: "→";
+  content: "→" / "";          /* decorative: hidden from screen readers */
+  display: inline-block;      /* keeps the link underline off the arrow */
+  margin-left: 0.35em;
+  color: var(--color-accent);
+  opacity: 0;
+  transform: translateX(-4px);
+  transition:
+    opacity var(--dur-fast) ease,
+    transform var(--dur-fast) var(--ease-out);
+}
+
+.entry-title a:hover::after,
+.entry-title a:focus-visible::after {
+  opacity: 1;
+  transform: none;
+}
+
+/* Back link nudges toward where it goes */
+.back-link {
+  transition:
+    color var(--dur-fast) ease,
+    text-decoration-thickness var(--dur-fast) ease,
+    transform var(--dur-fast) var(--ease-out);
+}
+
+.back-link:hover {
+  transform: translateX(-3px);
+}
+
+/* Gentle load-in: content fades up once, sections slightly staggered */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(0.5rem);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+main > section,
+.page-header,
+.article-header,
+article > .prose {
+  animation: rise var(--dur-rise) var(--ease-out) both;
+}
+
+main > section:nth-of-type(2),
+article > .prose {
+  animation-delay: 70ms;
+}
+
+main > section:nth-of-type(3) {
+  animation-delay: 140ms;
+}
+
+main > section:nth-of-type(4) {
+  animation-delay: 210ms;
+}
+
+main > section:nth-of-type(n + 5) {
+  animation-delay: 280ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .site-title:hover,
+  .back-link:hover,
+  .entry:has(.entry-title a:hover)::before,
+  .entry:has(.entry-title a:focus-visible)::before,
+  .entry-title a::after {
+    transform: none;
+  }
 }
 
 /* --- Wider screens ------------------------------------------------------- */
