@@ -403,6 +403,49 @@ main.container {
   margin: 0;
 }
 
+/* Education timeline: years + degree, newest first */
+.timeline {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.timeline > li {
+  padding: 1.25rem 0;
+}
+
+.timeline > li:first-child {
+  padding-top: 0;
+}
+
+.timeline > li + li {
+  border-top: 1px solid var(--color-rule);
+}
+
+.timeline > li > .meta {
+  margin: 0 0 0.25rem;
+}
+
+.timeline h3 {
+  margin: 0;
+  font-size: var(--text-xl);
+  letter-spacing: -0.01em;
+}
+
+.timeline p {
+  max-width: var(--measure);
+  margin: 0.35rem 0 0;
+}
+
+.timeline .timeline-place {
+  margin-top: 0.15rem;
+  color: var(--color-muted);
+}
+
+.timeline div .meta {
+  margin-top: 0.6rem;
+}
+
 /* Plain link list (contact) */
 .link-list {
   display: flex;
@@ -535,6 +578,17 @@ main.container {
   .facts dt {
     padding-top: 0.3em;
     margin: 0;
+  }
+
+  .timeline > li {
+    display: grid;
+    grid-template-columns: 9rem 1fr;
+    column-gap: 1rem;
+  }
+
+  .timeline > li > .meta {
+    margin: 0;
+    padding-top: 0.65em;
   }
 }
 

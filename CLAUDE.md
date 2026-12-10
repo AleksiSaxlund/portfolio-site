@@ -1,7 +1,7 @@
 # Portfolio website
 
-Personal portfolio site: short intro, projects (AI + security),
-an about section and contact info. Site content is in English.
+Personal portfolio site: short intro, about, education, projects
+(AI + security) and contact info. Site content is in English.
 No blog for now.
 
 ## Tech
@@ -13,8 +13,9 @@ No blog for now.
 - Local preview: `python3 -m http.server 8000`, then open http://localhost:8000
 
 ## Structure
-- `index.html` – landing page: intro, projects, about and contact sections
-  (nav links point to `index.html#projects`, `#about`, `#contact`)
+- `index.html` – landing page, sections in order: intro, about, education,
+  projects, contact (nav links point to `index.html#about`, `#education`,
+  `#projects`, `#contact`)
 - `projects/` – one HTML page per project; `example-project.html` is the template
 - `404.html` – served by GitHub Pages for missing paths; uses root paths
   (`/portfolio-site/...`) instead of relative ones, update them if the domain changes
