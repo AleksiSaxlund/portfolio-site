@@ -381,6 +381,11 @@ main.container {
   margin-top: 0.5rem;
 }
 
+.entry .entry-subtitle {
+  margin-top: 0.15rem;
+  color: var(--color-muted);
+}
+
 /* About: short prose followed by a list of facts */
 .about .prose p:last-child {
   margin-bottom: 0;
@@ -476,21 +481,30 @@ main.container {
   margin-top: 0.6rem;
 }
 
-/* Plain link list (contact) */
-.link-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem 2rem;
+/* Contact list: one line per channel, label + bare link */
+.contact-list {
   margin: 0;
   padding: 0;
   list-style: none;
   font-size: var(--text-lg);
 }
 
-.link-list .arrow {
-  color: var(--color-accent);
-  font-family: var(--font-mono);
-  font-size: 0.8em;
+.contact-list li {
+  display: grid;
+  grid-template-columns: 6rem 1fr;
+  column-gap: 0.75rem;
+}
+
+.contact-list li + li {
+  margin-top: 0.35rem;
+}
+
+.contact-list a {
+  overflow-wrap: anywhere;
+}
+
+.contact-kind {
+  color: var(--color-muted);
 }
 
 /* --- Page header (404) ------------------------------------------------- */
@@ -540,6 +554,10 @@ main.container {
 
 .article-header .meta {
   margin: 0;
+}
+
+.article-header .meta + .meta {
+  margin-top: 0.25rem;
 }
 
 .prose {
