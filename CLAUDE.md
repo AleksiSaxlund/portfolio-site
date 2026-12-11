@@ -18,7 +18,9 @@ No blog for now.
   `#projects`, `#contact`, and "Home" links to `#top`, the `<body>` id, so it
   scrolls instead of reloading; from project pages they are `../../#about` etc.)
 - `projects/<name>/index.html` – one folder per project, so URLs are clean
-  (`/projects/<name>/`); `projects/example-project/` is the template
+  (`/projects/<name>/`)
+- `_templates/project.html` – project page template; not published, because
+  GitHub Pages (Jekyll) skips folders starting with `_`
 - `404.html` – served by GitHub Pages for missing paths; uses root paths
   (`/css/...`, `/#about`) instead of relative ones, update them if the site
   moves off the domain root
@@ -45,7 +47,8 @@ No blog for now.
   wherever the site is served
 - Link to folders, not file names: `./`, `../../`, `projects/<name>/` (never
   `index.html` or `.html`), so addresses stay clean
-- Create new project pages by copying an existing page's structure to keep the layout consistent
+- Create new project pages by copying `_templates/project.html` to
+  `projects/<name>/index.html` to keep the layout consistent
 - When adding a new page, also link it from the landing page and the navigation
 
 ## Security and privacy
@@ -60,3 +63,4 @@ No blog for now.
 - Design is editorial: serif type, warm paper background, hairline rules, one
   vermilion accent; no cards, shadows, gradients or icon decorations
 - Ask before changing the overall look or color scheme of the site
+- Don't add a `.nojekyll` file: it would make GitHub Pages publish `_templates/`
