@@ -37,5 +37,9 @@ suggestions to keep. I also tested the changes along the way, while Claude
 Code wrote most of the code. `CLAUDE.md` holds the project instructions it
 works from.
 
-Fonts: Newsreader and IBM Plex Mono, under the SIL Open Font License
-(see `assets/fonts/`).
+## License
+
+The code (HTML structure, CSS and JavaScript) is under the [MIT License](LICENSE).
+The written content and personal information are © Aleksi Saxlund, all rights
+reserved. The fonts, Newsreader and IBM Plex Mono, are under the SIL Open Font
+License (see `assets/fonts/`).
