@@ -14,17 +14,20 @@ No blog for now.
 
 ## Structure
 - `index.html` – landing page, sections in order: intro, about, education,
-  projects, contact (nav links point to `index.html#about`, `#education`,
-  `#projects`, `#contact`; on the home page itself "Home" links to `#top`,
-  the `<body>` id, so it scrolls instead of reloading)
-- `projects/` – one HTML page per project; `example-project.html` is the template
+  projects, contact (nav links on the home page are `#about`, `#education`,
+  `#projects`, `#contact`, and "Home" links to `#top`, the `<body>` id, so it
+  scrolls instead of reloading; from project pages they are `../../#about` etc.)
+- `projects/<name>/index.html` – one folder per project, so URLs are clean
+  (`/portfolio-site/projects/<name>/`); `projects/example-project/` is the template
 - `404.html` – served by GitHub Pages for missing paths; uses root paths
   (`/portfolio-site/...`) instead of relative ones, update them if the domain changes
 - `css/style.css` – all styles in a single file
-- `js/header.js` – shrinks the sticky top bar when scrolled (loaded with
-  `defer` on every page)
-- `js/nav.js` – highlights the nav link of the section on screen (home page
-  only); the site works without either script
+- `js/header.js` – shrinks the sticky top bar when scrolled, and makes in-page
+  `#links` scroll and move focus without adding `#...` to the address (loaded
+  with `defer` on every page)
+- `js/nav.js` – highlights the nav link of the section on screen and removes a
+  leftover `#section` from the address after arriving (home page only); the
+  site works without either script
 - `assets/` – images, favicon and CV PDF
 - `assets/fonts/` – self-hosted Newsreader and IBM Plex Mono (Latin subset, OFL licenses included)
 
@@ -36,6 +39,8 @@ No blog for now.
   them in a `prefers-color-scheme: dark` block, so update both palettes together
 - Keep text colors at WCAG AA contrast (≥ 4.5:1) in both themes
 - Use relative links (the site is served from `/portfolio-site/`, not the domain root)
+- Link to folders, not file names: `./`, `../../`, `projects/<name>/` (never
+  `index.html` or `.html`), so addresses stay clean
 - Create new project pages by copying an existing page's structure to keep the layout consistent
 - When adding a new page, also link it from the landing page and the navigation
 

@@ -136,4 +136,19 @@
   } else {
     update();
   }
+
+  // Arrived with an address like /portfolio-site/#projects (e.g. from a
+  // project page's "All projects" link): once the browser has scrolled there,
+  // drop the "#projects" so the address stays clean. Waiting for "load" keeps
+  // the browser's own jump to the section from being cancelled.
+  function cleanHash() {
+    if (location.hash) {
+      history.replaceState(history.state, "", location.pathname + location.search);
+    }
+  }
+  if (document.readyState === "complete") {
+    cleanHash();
+  } else {
+    window.addEventListener("load", cleanHash);
+  }
 })();

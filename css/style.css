@@ -340,10 +340,11 @@ main.container {
   padding-bottom: clamp(3rem, 2rem + 5vw, 6rem);
 }
 
-/* <main> has tabindex="-1" so the skip link reliably moves focus to it;
-   it isn't in the tab order, so it doesn't need a focus outline */
-main:focus,
-main:focus-visible {
+/* Elements with tabindex="-1" (<main>, and sections that in-page links move
+   focus to, see js/header.js) receive focus only from links, never from Tab,
+   so they don't need a focus outline */
+[tabindex="-1"]:focus,
+[tabindex="-1"]:focus-visible {
   outline: none;
 }
 
