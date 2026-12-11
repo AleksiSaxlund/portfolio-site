@@ -18,9 +18,10 @@ No blog for now.
   `#projects`, `#contact`, and "Home" links to `#top`, the `<body>` id, so it
   scrolls instead of reloading; from project pages they are `../../#about` etc.)
 - `projects/<name>/index.html` – one folder per project, so URLs are clean
-  (`/portfolio-site/projects/<name>/`); `projects/example-project/` is the template
+  (`/projects/<name>/`); `projects/example-project/` is the template
 - `404.html` – served by GitHub Pages for missing paths; uses root paths
-  (`/portfolio-site/...`) instead of relative ones, update them if the domain changes
+  (`/css/...`, `/#about`) instead of relative ones, update them if the site
+  moves off the domain root
 - `css/style.css` – all styles in a single file
 - `js/header.js` – shrinks the sticky top bar when scrolled, and makes in-page
   `#links` scroll and move focus without adding `#...` to the address (loaded
@@ -38,7 +39,10 @@ No blog for now.
 - Colors and fonts as CSS variables in the `:root` block; dark theme overrides
   them in a `prefers-color-scheme: dark` block, so update both palettes together
 - Keep text colors at WCAG AA contrast (≥ 4.5:1) in both themes
-- Use relative links (the site is served from `/portfolio-site/`, not the domain root)
+- Deployed at https://aleksisaxlund.com (custom domain via `CNAME`), served
+  from the domain root
+- Use relative links everywhere except `404.html`, so pages work locally and
+  wherever the site is served
 - Link to folders, not file names: `./`, `../../`, `projects/<name>/` (never
   `index.html` or `.html`), so addresses stay clean
 - Create new project pages by copying an existing page's structure to keep the layout consistent
